@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishSafe – Phishing Awareness and Detection</title>
+  <meta name="description" content="PhishSafe helps everyday users learn to spot phishing messages and check suspicious messages or links.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="PhishSafe home">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>PhishSafe</span>
+    </a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#objective" data-nav="objective">Project Objective</a>
+      <a href="#diagram" data-nav="diagram">System Block Diagram</a>
+      <a href="#prototype" data-nav="prototype">Prototype Design</a>
+      <button type="button" class="nav-exit" data-action="exit">Exit</button>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <!-- ================= HOME ================= -->
+    <section class="page" id="page-home">
+      <div class="hero">
+        <p class="eyebrow">Cybersecurity awareness app</p>
+        <h1>Spot phishing messages before they trick you.</h1>
+        <p class="lead">Practice with a short quiz or paste a message you are not sure about. PhishSafe tells you the risk level and what to do next.</p>
+      </div>
+      <h2 class="section-title">Main Menu</h2>
+      <div class="menu-grid">
+        <a class="menu-card" href="#objective"><span class="num">01</span><span class="ttl">Project Objective</span><span class="dsc">The main goal of the app and who it is for.</span></a>
+        <a class="menu-card" href="#diagram"><span class="num">02</span><span class="ttl">System Block Diagram</span><span class="dsc">How the parts of the system connect.</span></a>
+        <a class="menu-card" href="#prototype"><span class="num">03</span><span class="ttl">Prototype Design</span><span class="dsc">The Awareness Quiz and the Message Checker.</span></a>
+        <button type="button" class="menu-card" data-action="exit"><span class="num">04</span><span class="ttl">Exit</span><span class="dsc">Close the application.</span></button>
+      </div>
+    </section>
+
+    <!-- ================= OBJECTIVE ================= -->
+    <section class="page" id="page-objective" hidden>
+      <h1>Project Objective</h1>
+      <p class="lead narrow">PhishSafe helps everyday internet users recognize phishing emails and messages. Users can practice with realistic examples and check messages they are unsure about before they click a link or share personal information.</p>
+      <div class="grid3">
+        <div class="card"><h2>Teach</h2><p>Show users the common warning signs, like urgent language, fake links and requests for passwords.</p></div>
+        <div class="card"><h2>Check</h2><p>Let users paste a suspicious message and get a clear risk level: Safe, Suspicious or Dangerous.</p></div>
+        <div class="card"><h2>Protect</h2><p>Give simple tips on what to do next, so users avoid losing accounts, money or data.</p></div>
+      </div>
+      <div class="grid2">
+        <div class="card soft"><h2>Target users</h2><p>Students, employees and everyday users with little or no security training.</p></div>
+        <div class="card soft"><h2>Global issue</h2><p>Phishing is one of the most reported cybercrimes in the world. Most victims are normal users who do not know the warning signs.</p></div>
+      </div>
+      <div class="actions"><a class="btn" href="#prototype">Try the prototype</a><a class="btn ghost" href="#home">Back to menu</a></div>
+    </section>
+
+    <!-- ================= BLOCK DIAGRAM ================= -->
+    <section class="page" id="page-diagram" hidden>
+      <h1>System Block Diagram</h1>
+      <p class="lead narrow">The diagram shows the main parts of PhishSafe and how information moves between them. The text under it explains each block.</p>
+      <div class="diagram" role="img" aria-label="PhishSafe block diagram: user, user interface, two modules, logic layer, data layer">
+        <div class="blk dark">User (web browser)</div>
+        <div class="arrow" aria-hidden="true">↓ ↑</div>
+        <div class="blk outline wide"><strong>User Interface (HTML + CSS)</strong><small>Main Menu: Project Objective · System Block Diagram · Prototype Design · Exit</small></div>
+        <div class="arrow" aria-hidden="true">↓ ↑</div>
+        <div class="row2">
+          <div class="blk tint"><strong>Awareness Quiz Module</strong><small>Shows sample messages, collects answers</small></div>
+          <div class="blk tint"><strong>Message Checker Module</strong><small>Takes a pasted message or link</small></div>
+        </div>
+        <div class="arrow" aria-hidden="true">↓ ↑</div>
+        <div class="blk outline-dark wide"><strong>Logic Layer (JavaScript)</strong>
+          <span class="chips"><span>Quiz Engine (scoring)</span><span>Phishing Analysis Engine (rules)</span><span>Feedback &amp; Tips Generator</span></span>
+        </div>
+        <div class="arrow" aria-hidden="true">↓ ↑</div>
+        <div class="row2">
+          <div class="blk plain"><strong>Data</strong><small>Question bank · Phishing rules list</small></div>
+          <div class="blk plain"><strong>Browser Storage</strong><small>Best quiz score only (no messages saved)</small></div>
+        </div>
+      </div>
+      <div class="explain">
+        <h2>How the blocks work together</h2>
+        <p><strong>User and User Interface.</strong> The user opens PhishSafe in any web browser. The interface shows the main menu with four options and moves between screens without reloading the page.</p>
+        <p><strong>Awareness Quiz Module.</strong> Shows one sample message at a time. The user answers Phishing or Safe, and the answer is sent to the Quiz Engine.</p>
+        <p><strong>Message Checker Module.</strong> Takes the message or link the user pastes and sends it to the Phishing Analysis Engine.</p>
+        <p><strong>Logic Layer.</strong> The Quiz Engine checks each answer and keeps the score. The Phishing Analysis Engine compares the message with a list of warning-sign rules, adds up points and gives a risk score from 0 to 100. The Feedback &amp; Tips Generator turns the result into an explanation and next steps.</p>
+        <p><strong>Data and Storage.</strong> The question bank and the rules list are stored in the app's code. Only the best quiz score is kept in the browser. Pasted messages are checked on the user's own device and are never saved or sent anywhere.</p>
+      </div>
+      <div class="actions"><a class="btn ghost" href="#home">Back to menu</a></div>
+    </section>
+
+    <!-- ================= PROTOTYPE DESIGN ================= -->
+    <section class="page" id="page-prototype" hidden>
+      <h1>Prototype Design</h1>
+      <p class="lead narrow">PhishSafe has two main features. Choose one to start.</p>
+      <div class="grid2">
+        <div class="card feature">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17h.01"/></svg>
+          <h2>Awareness Quiz</h2>
+          <p>Look at 10 example emails and messages. Decide if each one is phishing or safe, then see your score and why.</p>
+          <ul><li><b>Message viewer:</b> shows the sender, subject and text</li><li><b>Answer buttons:</b> Phishing or Safe</li><li><b>Progress bar and live score</b></li><li><b>Feedback:</b> explains every answer</li></ul>
+          <a class="btn" href="#quiz">Start Quiz</a>
+        </div>
+        <div class="card feature">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <h2>Message Checker</h2>
+          <p>Paste a message or link you are not sure about. PhishSafe checks it for warning signs and gives a risk level.</p>
+          <ul><li><b>Text box:</b> for the message or link</li><li><b>Check Message button</b></li><li><b>Risk result:</b> Safe, Suspicious or Dangerous with a score</li><li><b>Tips:</b> what to do next</li></ul>
+          <a class="btn" href="#checker">Open Checker</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section class="page" id="page-quiz" hidden>
+      <div class="split">
+        <div class="main-col">
+          <div class="qtop"><span class="strong">Awareness Quiz</span><span id="q-count">Question 1 of 10</span></div>
+          <div class="progress" aria-hidden="true"><div id="q-bar"></div></div>
+          <h1 class="h-sm">Is this message phishing or safe?</h1>
+          <article class="mail" aria-live="polite">
+            <div class="meta"><b>Type:</b> <span id="q-type"></span></div>
+            <div class="meta"><b>From:</b> <span id="q-from"></span></div>
+            <div class="meta" id="q-subject-row"><b>Subject:</b> <span id="q-subject"></span></div>
+            <hr>
+            <p id="q-body" class="mail-body"></p>
+          </article>
+          <div class="answer-row" id="q-answers">
+            <button type="button" class="ans danger" data-answer="phishing">Phishing</button>
+            <button type="button" class="ans safe" data-answer="safe">Safe</button>
+          </div>
+          <div id="q-feedback" class="feedback" hidden aria-live="assertive"></div>
+          <div class="actions" id="q-next-row" hidden><button type="button" class="btn" id="q-next">Next question</button></div>
+        </div>
+        <aside class="side-col">
+          <div class="score-box"><span>Your score</span><strong id="q-score">0 / 0</strong><span>correct so far</span></div>
+          <div class="card soft"><h2>Hint</h2><p id="q-hint">Check the sender address and look for pressure to act fast.</p></div>
+          <button type="button" class="btn ghost full" id="q-quit">Back to Prototype Design</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ RESULT ================= -->
+    <section class="page" id="page-quizresult" hidden>
+      <h1>Quiz Complete</h1>
+      <div class="result-card" id="qr-card">
+        <div class="big" id="qr-score">0 / 10</div>
+        <div><p class="rlabel" id="qr-label"></p><p id="qr-msg"></p><p class="muted" id="qr-best"></p></div>
+      </div>
+      <h2 class="section-title">Your answers</h2>
+      <ol class="review" id="qr-list"></ol>
+      <div class="actions"><button type="button" class="btn" id="qr-retry">Try again</button><a class="btn ghost" href="#checker">Go to Message Checker</a><a class="btn ghost" href="#home">Back to menu</a></div>
+    </section>
+
+    <!-- ================= CHECKER ================= -->
+    <section class="page" id="page-checker" hidden>
+      <div class="split">
+        <div class="main-col">
+          <h1>Message Checker</h1>
+          <p class="lead">Paste the message or link you received. We will look for common phishing signs.</p>
+          <label for="msg" class="lbl">Message or link</label>
+          <textarea id="msg" rows="9" placeholder="Paste the full message here, including any links..."></textarea>
+          <p id="msg-error" class="error" role="alert" hidden>Please paste a message or a link first.</p>
+          <div class="actions">
+            <button type="button" class="btn" id="check-btn">Check Message</button>
+            <button type="button" class="btn ghost" id="clear-btn">Clear</button>
+          </div>
+          <div class="samples">
+            <span class="muted">No message to test? Try a sample:</span>
+            <button type="button" class="chip-btn" data-sample="0">Prize message</button>
+            <button type="button" class="chip-btn" data-sample="1">Bank warning</button>
+            <button type="button" class="chip-btn" data-sample="2">Normal message</button>
+          </div>
+          <p class="muted small">Your message is checked inside your own browser. It is never saved or sent anywhere.</p>
+        </div>
+        <aside class="side-col">
+          <div class="card"><h2>What we check</h2>
+            <ul><li>Urgent or scary words</li><li>Strange or fake-looking links</li><li>Requests for passwords, codes or card details</li><li>Prizes that sound too good to be true</li><li>Generic greetings and requests for secrecy</li></ul>
+          </div>
+          <a class="btn ghost full" href="#prototype">Back to Prototype Design</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= CHECK RESULT ================= -->
+    <section class="page" id="page-result" hidden>
+      <h1>Check Result</h1>
+      <div class="result-card" id="r-card">
+        <div class="r-icon" id="r-icon" aria-hidden="true"></div>
+        <div class="r-text"><p class="rlabel" id="r-level"></p><p id="r-summary"></p></div>
+        <div class="r-score"><span>Risk score</span><strong id="r-score">0 / 100</strong></div>
+      </div>
+      <div class="meter" aria-hidden="true"><div id="r-meter"></div></div>
+      <div class="legend"><span class="lg safe">Safe 0–30</span><span class="lg sus">Suspicious 31–69</span><span class="lg dan">Dangerous 70–100</span></div>
+      <div class="grid2">
+        <div class="card"><h2>Warning signs found</h2><ul id="r-reasons"></ul></div>
+        <div class="card"><h2>What you should do</h2><ul id="r-tips"></ul></div>
+      </div>
+      <details class="checked"><summary>Message you checked</summary><p id="r-message" class="mail-body"></p></details>
+      <p class="muted small">PhishSafe gives guidance, not a guarantee. No tool can catch every phishing message, so always stop and think before you click.</p>
+      <div class="actions"><a class="btn" href="#checker" id="r-again">Check another message</a><a class="btn ghost" href="#home">Back to menu</a></div>
+    </section>
+
+    <!-- ================= EXITED ================= -->
+    <section class="page" id="page-exited" hidden>
+      <div class="exit-box">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h1>You have exited PhishSafe</h1>
+        <p>Thanks for practicing. Remember: stop and think before you click. You can now close this tab.</p>
+        <a class="btn ghost" href="#home">Open PhishSafe again</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Exit confirmation dialog -->
+  <div class="modal-bg" id="exit-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+      <h2 id="exit-title">Exit PhishSafe?</h2>
+      <p>Your quiz progress will be lost.</p>
+      <div class="actions center"><button type="button" class="btn" id="exit-yes">Yes, exit</button><button type="button" class="btn ghost" id="exit-no">Cancel</button></div>
+    </div>
+  </div>
+
+  <footer class="foot">PhishSafe prototype · TECH330 Fall 2026 · Hawraa Alramzi, Asmaa Alajmi, Ghala Alotaibi</footer>
+  <script src="app.js"></script>
+</body>
+</html>
